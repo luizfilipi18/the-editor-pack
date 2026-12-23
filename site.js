@@ -29,6 +29,17 @@
     if (guarda("idioma") && guarda("idioma") !== atual && !document.referrer.startsWith(location.origin)) location.replace(troca.getAttribute("href") + location.search);
     troca.addEventListener("click", () => { guarda("idioma", troca.dataset.idioma); troca.search = location.search; });
   }
+  /* aviso em ingles, so na versao em portugues; some de vez ao fechar ou ao escolher um idioma */
+  const ing = $("#ingles");
+  if (ing && !guarda("idioma") && !guarda("aviso-ingles")) {
+    /* navegador em portugues: o aviso nunca fica por cima dos botoes de compra */
+    const cobre = new Set(); let pronto = false, fechou = false;
+    const mostra = () => { ing.hidden = !pronto || fechou || cobre.size > 0; };
+    if (/^pt/i.test(navigator.language)) [$(".hero .botao"), $("#oferta"), $(".fim .botao")].forEach(el => visto(el, v => { v ? cobre.add(el) : cobre.delete(el); mostra(); }));
+    setTimeout(() => { pronto = true; mostra(); }, 1200);
+    $(".ingles-x", ing).addEventListener("click", () => { guarda("aviso-ingles", "fechado"); fechou = true; mostra(); });
+    $(".ingles-ir", ing).addEventListener("click", e => { guarda("idioma", "en"); e.currentTarget.search = location.search; });
+  }
   const campanha = [...new URLSearchParams(location.search)].filter(([k]) => /^(utm_|src$|sck$|fbclid$|gclid$)/.test(k));
   $$("[data-comprar]").forEach(a => {
     if (campanha.length) { const u = new URL(a.href); campanha.forEach(([k, v]) => u.searchParams.set(k, v)); a.href = u; }

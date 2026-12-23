@@ -189,6 +189,15 @@ summary:hover { color: var(--azul-escuro); } details p { padding: 0 3rem 1.3rem 
 
 /* timeline da pagina */
 .barra, .compra-movel { display: none; }
+.ingles { position: fixed; z-index: 34; left: 1rem; bottom: calc(var(--barra) + 1rem); width: min(320px, 100% - 2rem); padding: 1rem; background: var(--creme); color: var(--tinta); border-radius: 6px; box-shadow: 0 6px 0 var(--linha); animation: ingles-entra .3s var(--sai); }
+.ingles p { padding-right: 2.25rem; font-weight: 600; line-height: 1.35; }
+.ingles-ir { display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem; padding: .4rem 1.1rem; background: var(--azul-escuro); color: var(--branco); border-radius: 4px; font-weight: 700; text-decoration: none; }
+.ingles-ir:hover { background: var(--tinta); }
+.ingles-x { position: absolute; top: .25rem; right: .25rem; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: none; }
+.ingles-x:hover { background: rgb(from var(--tinta) r g b / .1); }
+.ingles :focus-visible { outline-color: var(--azul); outline-offset: 2px; }
+@keyframes ingles-entra { from { transform: translateY(16px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ingles { animation: none; } }
 .progresso { position: fixed; inset: 0 0 auto; height: 4px; z-index: 40; background: var(--laranja); transform: scaleX(0); transform-origin: left; }
 @media (min-width: 1000px) {
   .js .principal { --barra: 46px; } .js .progresso { display: none; }
