@@ -76,7 +76,12 @@
   [$(".hero .botao"), $("#oferta")].forEach(el => visto(el, v => { v ? tapa.add(el) : tapa.delete(el); cm.classList.toggle("some", tapa.size > 0); }));
 
   /* videos so rodam enquanto aparecem */
-  const pv = $("#p-video");
+  const pv = $("#p-video"), som = $("#som");
+  /* o navegador so toca sozinho sem som; ao ativar, o video recomeca para a narracao fazer sentido */
+  som?.addEventListener("click", () => {
+    pv.muted = !pv.muted; som.setAttribute("aria-pressed", !pv.muted); $("span", som).textContent = pv.muted ? som.dataset.ligar : som.dataset.desligar;
+    if (!pv.muted) { pv.currentTime = 0; pv.play().catch(() => {}); trackEvent("ouvir_video"); }
+  });
   if (pv) { if (calmo) { pv.removeAttribute("autoplay"); pv.pause(); pv.controls = true; } else visto(pv, v => v ? pv.play().catch(() => {}) : pv.pause()); }
   visto($(".faixa"), v => { if (!calmo) $$(".faixa video").forEach(x => v ? x.play().catch(() => {}) : x.pause()); }, { rootMargin: "150px" });
 
